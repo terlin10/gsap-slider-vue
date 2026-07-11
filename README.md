@@ -6,6 +6,14 @@
 
 ## 📦 安裝
 
+> [!NOTE]
+> 本套件目前處於開發與測試階段，尚未正式發布至公用 npm 註冊表。以下為預計發布後的安裝說明，以及目前的本地開發與測試指引。
+
+### 為什麼需要另外安裝 `gsap` 與 `@vueuse/core`？
+為了保持套件的輕量化，並避免與您專案中既有的 GSAP 或 VueUse 產生版本衝突，我們將 `gsap` 與 `@vueuse/core` 列為 **同儕依賴 (Peer Dependencies)**。打包工具在編譯本套件時，會將它們外置（Externalize），因此需要由您的專案自行提供這些依賴。
+
+### 預計發布後的安裝方式
+
 ```bash
 # 安裝同儕依賴
 pnpm add gsap @vueuse/core
@@ -13,6 +21,28 @@ pnpm add gsap @vueuse/core
 # 安裝套件
 pnpm add gsap-slider-vue
 ```
+
+---
+
+## 🧪 本地開發與測試方法
+
+如果您想在本地的其他專案中測試此套件，請在執行 `pnpm build` 構建完成後，使用以下兩種方式之一進行引用：
+
+### 方法 1：透過本地路徑直接安裝
+在您的測試專案目錄下，直接透過相對或絕對路徑安裝本套件：
+```bash
+pnpm add ../gsapSlider # 請替換為本套件在您電腦上的實際路徑
+```
+
+### 方法 2：使用 `pnpm link`
+1. 在本套件的根目錄下執行連結註冊：
+   ```bash
+   pnpm link --global
+   ```
+2. 在您的測試專案目錄下執行連結載入：
+   ```bash
+   pnpm link --global gsap-slider-vue
+   ```
 
 ---
 
